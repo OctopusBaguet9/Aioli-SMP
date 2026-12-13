@@ -1,0 +1,811 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aioli SMP | Minecraft Server</title>
+<meta name="description" content="Welcome to Aioli SMP, a Minecraft survival multiplayer community. Join us today!">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+    --bg: #090b0e;
+    --surface: #11151a;
+    --surface2: #171d24;
+    --border: #252d35;
+    --accent: #a6e36c;
+    --accent2: #77bd48;
+    --text: #f1f4ee;
+    --muted: #89938b;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* Background */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(142, 211, 89, .12), transparent 55%),
+        radial-gradient(ellipse at 90% 70%, rgba(76, 120, 64, .06), transparent 50%);
+    z-index: -1;
+}
+
+/* Navigation */
+
+nav {
+    height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 8%;
+    border-bottom: 1px solid rgba(255,255,255,.06);
+    background: rgba(9,11,14,.85);
+    backdrop-filter: blur(15px);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 20px;
+    font-weight: 900;
+    letter-spacing: -1px;
+}
+
+.logo-icon {
+    width: 39px;
+    height: 39px;
+    background: var(--accent);
+    border-radius: 11px;
+    display: grid;
+    place-items: center;
+    color: #10160b;
+    font-size: 21px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+}
+
+.nav-links a {
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+    transition: .2s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--accent);
+}
+
+.nav-join {
+    background: var(--accent);
+    color: #11170d;
+    padding: 11px 19px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 800;
+    transition: .2s;
+}
+
+.nav-join:hover {
+    background: #c1f58b;
+    transform: translateY(-2px);
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 25px;
+}
+
+/* Hero */
+
+.hero {
+    min-height: 570px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 100px 20px 85px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-content {
+    max-width: 800px;
+    position: relative;
+    z-index: 1;
+}
+
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--accent);
+    background: rgba(166,227,108,.08);
+    border: 1px solid rgba(166,227,108,.2);
+    border-radius: 30px;
+    padding: 9px 16px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+}
+
+.eyebrow-dot {
+    height: 7px;
+    width: 7px;
+    background: var(--accent);
+    border-radius: 50%;
+    box-shadow: 0 0 12px var(--accent);
+}
+
+.hero h1 {
+    font-size: clamp(55px, 10vw, 105px);
+    font-weight: 900;
+    letter-spacing: -7px;
+    line-height: 1;
+    margin-bottom: 24px;
+}
+
+.hero h1 span {
+    color: var(--accent);
+}
+
+.hero p {
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.8;
+    max-width: 550px;
+    margin: auto;
+}
+
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 13px;
+    margin-top: 35px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 15px 25px;
+    border-radius: 9px;
+    font-weight: 800;
+    font-size: 13px;
+    border: 1px solid var(--border);
+    transition: .2s;
+}
+
+.btn-primary {
+    background: var(--accent);
+    color: #11170d;
+    border-color: var(--accent);
+}
+
+.btn-primary:hover {
+    background: #c1f58b;
+    transform: translateY(-3px);
+}
+
+.btn-secondary {
+    background: var(--surface);
+    color: var(--text);
+}
+
+.btn-secondary:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+/* Server IP */
+
+.server-card {
+    max-width: 680px;
+    margin: -25px auto 80px;
+    padding: 25px;
+    background: linear-gradient(135deg, #171e23, #101419);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    position: relative;
+    z-index: 2;
+    box-shadow: 0 20px 60px rgba(0,0,0,.3);
+}
+
+.server-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.server-label h3 {
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: .5px;
+}
+
+.server-label span {
+    font-size: 10px;
+    color: var(--accent);
+    letter-spacing: 1px;
+    font-weight: 800;
+}
+
+.ip-container {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    background: #090d10;
+    border: 1px solid var(--border);
+    padding: 8px 9px 8px 17px;
+    border-radius: 9px;
+}
+
+.ip-container code {
+    flex: 1;
+    font-family: monospace;
+    font-size: 15px;
+    color: var(--accent);
+    overflow-wrap: anywhere;
+}
+
+.copy-btn {
+    background: var(--accent);
+    border: none;
+    border-radius: 7px;
+    color: #11170d;
+    padding: 11px 17px;
+    font-weight: 800;
+    font-size: 12px;
+    white-space: nowrap;
+    transition: .2s;
+}
+
+.copy-btn:hover {
+    background: #c1f58b;
+}
+
+.server-meta {
+    display: flex;
+    gap: 25px;
+    margin-top: 17px;
+    flex-wrap: wrap;
+}
+
+.server-meta div {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.server-meta strong {
+    color: var(--text);
+    margin-left: 5px;
+}
+
+/* General sections */
+
+.section {
+    max-width: 1100px;
+    padding: 0 25px;
+    margin: 0 auto 110px;
+    scroll-margin-top: 100px;
+}
+
+.section-heading {
+    margin-bottom: 35px;
+}
+
+.section-heading small {
+    color: var(--accent);
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 800;
+}
+
+.section-heading h2 {
+    font-size: 34px;
+    font-weight: 900;
+    letter-spacing: -1.5px;
+    margin-top: 12px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 12px;
+    line-height: 1.7;
+}
+
+/* Feature cards */
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 17px;
+}
+
+.feature-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 27px;
+    border-radius: 13px;
+    transition: .25s;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(166,227,108,.5);
+    background: var(--surface2);
+}
+
+.feature-icon {
+    width: 43px;
+    height: 43px;
+    background: rgba(166,227,108,.1);
+    color: var(--accent);
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    font-size: 21px;
+    margin-bottom: 22px;
+}
+
+.feature-card h3 {
+    font-size: 16px;
+    margin-bottom: 11px;
+}
+
+.feature-card p {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+/* About */
+
+.about-box {
+    background: linear-gradient(120deg, #151d19, #11151a);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 40px;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 40px;
+    align-items: center;
+}
+
+.about-box h2 {
+    font-size: 27px;
+    margin-bottom: 18px;
+}
+
+.about-box p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 2;
+}
+
+.about-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.stat {
+    background: rgba(0,0,0,.2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+}
+
+.stat strong {
+    display: block;
+    font-size: 24px;
+    color: var(--accent);
+    margin-bottom: 7px;
+}
+
+.stat span {
+    font-size: 10px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Rules */
+
+.rules {
+    display: grid;
+    gap: 12px;
+}
+
+.rule {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    padding: 19px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+}
+
+.rule-number {
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 900;
+}
+
+.rule p {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* Community */
+
+.community {
+    background: linear-gradient(120deg, #1a2617, #111a13);
+    border: 1px solid rgba(166,227,108,.2);
+    border-radius: 15px;
+    padding: 50px 25px;
+    text-align: center;
+}
+
+.community h2 {
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.community p {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+/* Footer */
+
+footer {
+    border-top: 1px solid var(--border);
+    padding: 30px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+footer p {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* Mobile */
+
+@media(max-width: 750px) {
+    nav {
+        padding: 0 5%;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-join {
+        display: none;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 76px;
+        left: 0;
+        right: 0;
+        padding: 25px;
+        background: #101419;
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        gap: 22px;
+    }
+
+    .nav-links.show {
+        display: flex;
+    }
+
+    .hero h1 {
+        letter-spacing: -4px;
+    }
+
+    .features {
+        grid-template-columns: 1fr;
+    }
+
+    .about-box {
+        grid-template-columns: 1fr;
+        padding: 25px;
+    }
+
+    .server-card {
+        margin-left: 15px;
+        margin-right: 15px;
+    }
+
+    .server-meta {
+        gap: 12px;
+    }
+
+    footer {
+        justify-content: center;
+        text-align: center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+    <a href="#home" class="logo">
+        <div class="logo-icon">A</div>
+        AIOLI SMP
+    </a>
+
+    <div class="nav-links" id="navLinks">
+        <a href="#home" class="active">Home</a>
+        <a href="#features">Features</a>
+        <a href="#about">About</a>
+        <a href="#community">Community</a>
+    </div>
+
+    <a href="#server" class="nav-join">JOIN SERVER ↗</a>
+
+    <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+</nav>
+
+
+<!-- HERO -->
+<section class="hero" id="home">
+    <div class="hero-content">
+
+        <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            YOUR NEXT MINECRAFT ADVENTURE
+        </div>
+
+        <h1>AIOLI <span>SMP</span></h1>
+
+        <p>
+            A true minecraft bedrock anarchy SMP
+        </p>
+
+        <div class="hero-buttons">
+            <a href="#server" class="btn btn-primary">PLAY NOW ↗</a>
+            <a href="#about" class="btn btn-secondary">EXPLORE SERVER</a>
+        </div>
+    </div>
+</section>
+
+
+<!-- SERVER IP -->
+<div class="server-card" id="server">
+
+    <div class="server-label">
+        <h3>SERVER CONNECTION</h3>
+        <span>● SERVER DETAILS</span>
+    </div>
+
+    <div class="ip-container">
+        <code id="serverIP">cheerleader-cubic.tun.ply.gg</code>
+        <button class="copy-btn" onclick="copyIP()">COPY IP</button>
+    </div>
+
+    <div class="server-meta">
+        <div>PORT: <strong id="serverPort">19132</strong></div>
+        <div>VERSION: <strong id="serverVersion">26.70.xx</strong></div>
+        <div>PLATFORM: <strong>Bedrock</strong></div>
+    </div>
+
+</div>
+
+
+<!-- FEATURES -->
+<section class="section" id="features">
+
+    <div class="section-heading">
+        <small>WHAT WE OFFER</small>
+        <h2>More than just survival.</h2>
+    </div>
+
+    <div class="features">
+
+        <div class="feature-card">
+            <div class="feature-icon">🏴</div>
+            <h3>Anarchist Gameplay</h3>
+            <p>This server has no economy or governmental system, just plain do-whatever gameplay</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">⚔</div>
+            <h3>Encouraged PvP</h3>
+            <p>This server heavily encourages engagement in PvP whether it be large-army based or just a simple 1v1 over griefing someones' base </p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">🌎</div>
+            <h3>Community</h3>
+            <p>This server is whitelisted, meaning you must contact myself (alois.madden@gmail.com) if you would like to be added</p>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ABOUT -->
+<section class="section" id="about">
+
+    <div class="about-box">
+
+        <div>
+            <div class="section-heading">
+                <small>ABOUT THE SERVER</small>
+                <h2>Welcome to Aioli SMP.</h2>
+            </div>
+
+            <p>
+                Aioli SMP is a Minecraft anarchy SMP
+                where players can do absolutely anything at anytime in-game.
+
+                It's the best minecraft bedrock server you could possibly find for a true vanilla survival experience, with allowed pvp, griefing, trapping, trading and even exploiting (if you can!)
+            </p>
+        </div>
+
+        <div class="about-stats">
+
+            <div class="stat">
+                <strong>24/7</strong>
+                <span>Availability*</span>
+            </div>
+
+            <div class="stat">
+                <strong>SMP</strong>
+                <span>Game Mode</span>
+            </div>
+
+            <div class="stat">
+                <strong>26.70.3</strong>
+                <span>Version*</span>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+
+<!-- COMMUNITY -->
+<section class="section" id="community">
+
+    <div class="community">
+        <h2>Ready to join Aioli SMP?</h2>
+
+        <p>
+            Connect to the server and become part of the community.
+        </p>
+
+        <a href="#server" class="btn btn-primary">GET SERVER IP ↗</a>
+
+        <!-- Replace # with your Discord invite -->
+        <a href="#" class="btn btn-secondary" style="margin-left:8px;">
+            DISCORD (coming soon...) ↗
+        </a>
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+<footer>
+    <a href="#home" class="logo">
+        <div class="logo-icon">A</div>
+        AIOLI SMP
+    </a>
+
+    <p>© alois.madden@gmail.com 2026 Aioli SMP. All rights reserved.</p>
+
+    <p>Not affiliated with Mojang or Microsoft.</p>
+</footer>
+
+
+<script>
+
+// SERVER SETTINGS
+const SERVER_IP = "cheerleader-cubic.tun.ply.gg";
+const SERVER_PORT = "19132";
+
+// Update displayed server details
+document.getElementById("serverIP").textContent = SERVER_IP;
+document.getElementById("serverPort").textContent = SERVER_PORT;
+
+
+// Copy IP to clipboard
+async function copyIP() {
+    const button = document.querySelector(".copy-btn");
+
+    try {
+        await navigator.clipboard.writeText(SERVER_IP);
+
+        button.textContent = "COPIED ✓";
+
+        setTimeout(() => {
+            button.textContent = "COPY IP";
+        }, 2000);
+
+    } catch (error) {
+        button.textContent = "COPY FAILED";
+
+        setTimeout(() => {
+            button.textContent = "COPY IP";
+        }, 2000);
+    }
+}
+
+
+// Mobile navigation
+function toggleMenu() {
+    document.getElementById("navLinks").classList.toggle("show");
+}
+
+
+// Close mobile navigation after clicking a link
+document.querySelectorAll(".nav-links a").forEach(link => {
+    link.addEventListener("click", () => {
+        document.getElementById("navLinks").classList.remove("show");
+    });
+});
+
+</script>
+
+</body>
+</html>
